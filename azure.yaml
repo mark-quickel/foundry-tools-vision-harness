@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: vision-ocr-harness
+
+services:
+  web:
+    project: ./src
+    language: csharp
+    host: appservice
+
+hooks:
+  postdeploy:
+    shell: sh
+    run: echo "Deployed! App URL:" && azd env get-values | grep SERVICE_WEB_URI
+    interactive: false
+    continueOnError: true

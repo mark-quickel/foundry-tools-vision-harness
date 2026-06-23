@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Vision OCR Service – Test Harness</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ───────────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <svg class="header-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="currentColor"/>
+      </svg>
+      <div>
+        <h1 class="header-title">Azure Vision OCR Service</h1>
+        <span class="header-subtitle">Test Harness</span>
+      </div>
+      <span class="header-badge">Computer Vision · Managed Identity</span>
+    </div>
+  </header>
+
+  <!-- ── Main workspace ───────────────────────────────────────────────────── -->
+  <main class="workspace">
+
+    <!-- Left pane: upload + progress -->
+    <section class="pane pane-upload" aria-label="Upload files">
+      <div class="pane-header">
+        <h2 class="pane-title">Upload Files</h2>
+        <span class="pane-hint">Images &amp; PDFs supported</span>
+      </div>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="dropZone" tabindex="0" role="button"
+           aria-label="Drag and drop files here, or click to browse">
+        <div class="drop-zone-inner">
+          <svg class="drop-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z" fill="currentColor"/>
+          </svg>
+          <p class="drop-primary">Drag &amp; drop files here</p>
+          <p class="drop-secondary">or <button class="link-btn" id="browseBtn" type="button">browse to upload</button></p>
+          <p class="drop-types">JPEG · PNG · BMP · TIFF · GIF · WebP · PDF</p>
+        </div>
+      </div>
+      <input type="file" id="fileInput" class="sr-only" multiple
+             accept="image/jpeg,image/png,image/bmp,image/gif,image/tiff,image/webp,application/pdf" />
+
+      <!-- Queued files list -->
+      <ul class="file-queue" id="fileQueue" aria-label="Queued files" aria-live="polite"></ul>
+
+      <!-- Submit -->
+      <div class="action-row">
+        <button class="btn-primary" id="submitBtn" type="button" disabled>
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor"/>
+          </svg>
+          Analyze Files
+        </button>
+        <button class="btn-ghost" id="clearBtn" type="button" disabled>Clear</button>
+      </div>
+
+      <!-- Per-file progress trackers (appear after submit) -->
+      <div class="progress-section" id="progressSection" hidden>
+        <h3 class="progress-title">Processing</h3>
+        <ul class="progress-list" id="progressList" aria-live="polite" aria-label="File processing progress"></ul>
+      </div>
+    </section>
+
+    <!-- Right pane: results -->
+    <section class="pane pane-results" aria-label="OCR Results">
+      <div class="pane-header">
+        <h2 class="pane-title">OCR Results</h2>
+        <span class="result-count" id="resultCount" hidden></span>
+      </div>
+
+      <div class="results-empty" id="resultsEmpty">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM9 13h6v1H9v-1zm0 3h6v1H9v-1zm0-6h3v1H9v-1z" fill="currentColor"/>
+        </svg>
+        <p>Results will appear here once files are analyzed.</p>
+      </div>
+
+      <div class="results-list" id="resultsList" aria-live="polite" aria-label="Extracted text results"></div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <span>Azure Computer Vision · Read API v3.2 · System-Assigned Managed Identity</span>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

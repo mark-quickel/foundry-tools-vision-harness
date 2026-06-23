@@ -1,0 +1,19 @@
+# Build output
+src/bin/
+src/obj/
+src/.vs/
+
+# azd environment state (contains subscription IDs and env-specific values)
+.azure/
+
+# User-specific VS files
+*.user
+*.suo
+.vs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files from sanitization
+*.tmp
